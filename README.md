@@ -4,6 +4,8 @@ https://ai-chatbot-two-dusky-52.vercel.app/
 
 A simple AI chat app I built with plain HTML, CSS and JavaScript on the front, and Node.js + Express on the back. The AI replies come from Google's Gemini API.
 
+![My AI screenshot](screenshot.png)
+
 ## What it can do
 
 - Chat with an AI and get replies in the same language you write in
