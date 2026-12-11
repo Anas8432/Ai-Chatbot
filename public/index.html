@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-logo">AI</span>
+          <span class="brand-name">My AI</span>
+        </div>
+        <button class="icon-btn only-mobile" id="closeSidebar" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">+ New chat</button>
+
+      <input
+        type="search"
+        class="search-input"
+        id="searchInput"
+        placeholder="Search chats"
+        aria-label="Search chats"
+      />
+
+      <nav class="chat-list" id="chatList" aria-label="Chat history"></nav>
+
+      <div class="sidebar-bottom">
+        <button class="side-action" id="exportBtn">Export chat</button>
+        <button class="side-action danger" id="clearAllBtn">Delete all chats</button>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ========== MAIN ========== -->
+    <div class="main">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <button class="icon-btn only-mobile" id="openSidebar" aria-label="Open sidebar">☰</button>
+          <h1 class="header-title" id="chatTitle">New chat</h1>
+        </div>
+        <div class="header-right">
+          <span class="status" id="status">
+            <span class="status-dot"></span>
+            Online
+          </span>
+          <button class="icon-btn" id="themeBtn" aria-label="Change theme">🌙</button>
+        </div>
+      </header>
+
+      <!-- Chat area -->
+      <main class="chat" id="chat">
+        <div class="messages" id="messages"></div>
+
+        <!-- Welcome screen (shown when chat is empty) -->
+        <section class="welcome" id="welcome">
+          <h2>What can I help you with?</h2>
+          <p>Ask a question, get code help, or just talk. Pick a suggestion to start.</p>
+          <div class="suggestions">
+            <button class="chip" data-prompt="Explain how async/await works in JavaScript">Explain async/await</button>
+            <button class="chip" data-prompt="Write a function in JavaScript to reverse a string">Reverse a string in JS</button>
+            <button class="chip" data-prompt="Give me 5 project ideas for a beginner web developer">Project ideas</button>
+            <button class="chip" data-prompt="Summarize the difference between SQL and NoSQL databases">SQL vs NoSQL</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Input box -->
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea
+            id="input"
+            rows="1"
+            placeholder="Type your message here..."
+            aria-label="Message"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" aria-label="Send message">Send</button>
+        </div>
+        <p class="hint">Enter to send, Shift + Enter for a new line</p>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <span>AI can make mistakes. Please check important information.</span>
+        <span id="year"></span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
